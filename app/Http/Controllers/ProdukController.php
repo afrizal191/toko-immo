@@ -9,18 +9,22 @@ use Illuminate\Http\Request;
 class ProdukController extends Controller
 {
     public function index(Request $request)
-    {
-        $produks = Produk::with('kategori')
-            ->when($request->q, fn ($query, $q) => $query->where('nama', 'like', "%{$q}%"))
-            ->when($request->filled('kategori'), fn ($query) => $query->where('kategori_id', $request->kategori))
-            ->latest()
-            ->paginate(10)
-            ->withQueryString();
+{
+    // Hanya kolom ini yang boleh dipakai untuk mengurutkan (mencegah input sembarangan)
+    $sort = in_array($request->sort, ['harga', 'stok'], true) ? $request->sort : null;
+    $arah = $request->arah === 'desc' ? 'desc' : 'asc';
 
-        $kategoris = Kategori::orderBy('nama')->get();
+    $produks = Produk::with('kategori')
+        ->when($request->q, fn ($query, $q) => $query->where('nama', 'like', "%{$q}%"))
+        ->when($request->filled('kategori'), fn ($query) => $query->where('kategori_id', $request->kategori))
+        ->when($sort, fn ($query) => $query->orderBy($sort, $arah), fn ($query) => $query->latest())
+        ->paginate(10)
+        ->withQueryString();
 
-        return view('produk.index', compact('produks', 'kategoris'));
-    }
+    $kategoris = Kategori::orderBy('nama')->get();
+
+    return view('produk.index', compact('produks', 'kategoris'));
+}
 
     public function create()
     {
