@@ -8,29 +8,45 @@ use App\Models\Produk;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class PesananController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $pesanans = Pesanan::with(['pelanggan', 'user'])->latest()->paginate(10);
+        $request->validate([
+            'status' => 'nullable|in:pending,dibayar,selesai,batal',
+            'dari'   => 'nullable|date',
+            'sampai' => ['nullable', 'date', Rule::when($request->filled('dari'), 'after_or_equal:dari')],
+        ], [
+            'sampai.after_or_equal' => 'Tanggal akhir tidak boleh sebelum tanggal awal.',
+        ]);
+
+        $pesanans = Pesanan::with(['pelanggan', 'user'])
+            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
+            ->when($request->filled('dari'), fn ($q) => $q->whereDate('tanggal', '>=', $request->dari))
+            ->when($request->filled('sampai'), fn ($q) => $q->whereDate('tanggal', '<=', $request->sampai))
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
         return view('pesanan.index', compact('pesanans'));
     }
 
     public function create()
-{
-    $pelanggans = Pelanggan::orderBy('nama')->get();
+    {
+        $pelanggans = Pelanggan::orderBy('nama')->get();
 
-    $produkData = Produk::where('stok', '>', 0)
-        ->orderBy('nama')
-        ->get(['id', 'nama', 'harga', 'stok'])
-        ->toArray();
+        $produkData = Produk::where('stok', '>', 0)
+            ->orderBy('nama')
+            ->get(['id', 'nama', 'harga', 'stok'])
+            ->toArray();
 
-    $oldItems = old('items', []);
+        $oldItems = old('items', []);
 
-    return view('pesanan.create', compact('pelanggans', 'produkData', 'oldItems'));
-}
+        return view('pesanan.create', compact('pelanggans', 'produkData', 'oldItems'));
+    }
 
     public function store(Request $request)
     {

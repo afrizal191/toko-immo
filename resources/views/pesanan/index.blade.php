@@ -14,6 +14,36 @@
         <div class="alert alert-danger">{{ session('error') }}</div>
     @endif
 
+    <form method="GET" class="row g-2 align-items-end mb-3">
+        <div class="col-md-3">
+            <label for="status" class="form-label">Status</label>
+            <select id="status" name="status" class="form-select">
+                <option value="">Semua status</option>
+                @foreach (['pending', 'dibayar', 'selesai', 'batal'] as $status)
+                    <option value="{{ $status }}" @selected(request('status') == $status)>{{ ucfirst($status) }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="dari" class="form-label">Dari tanggal</label>
+            <input type="date" id="dari" name="dari" value="{{ request('dari') }}"
+                   class="form-control @error('dari') is-invalid @enderror">
+            @error('dari') <div class="invalid-feedback">{{ $message }}</div> @enderror
+        </div>
+        <div class="col-md-3">
+            <label for="sampai" class="form-label">Sampai tanggal</label>
+            <input type="date" id="sampai" name="sampai" value="{{ request('sampai') }}"
+                   class="form-control @error('sampai') is-invalid @enderror">
+            @error('sampai') <div class="invalid-feedback">{{ $message }}</div> @enderror
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button class="btn btn-primary"><i class="bi bi-funnel"></i> Terapkan</button>
+            @if (request()->hasAny(['status', 'dari', 'sampai']))
+                <a href="{{ route('pesanan.index') }}" class="btn btn-outline-secondary">Reset</a>
+            @endif
+        </div>
+    </form>
+
     @php $badge = ['pending' => 'warning', 'dibayar' => 'info', 'selesai' => 'success', 'batal' => 'danger']; @endphp
 
     <table class="table align-middle">
@@ -56,7 +86,9 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="text-center text-muted">Belum ada pesanan.</td></tr>
+                <tr><td colspan="7" class="text-center text-muted">
+                    {{ request()->hasAny(['status', 'dari', 'sampai']) ? 'Tidak ada pesanan yang cocok dengan filter.' : 'Belum ada pesanan.' }}
+                </td></tr>
             @endforelse
         </tbody>
     </table>
