@@ -32,6 +32,22 @@ class PesananSeeder extends Seeder
              'items' => [['Kopi Instan 10 Sachet', 4]]],
             ['pelanggan' => 0, 'hari' => 0, 'status' => 'selesai',
              'items' => [['Mie Instan Goreng', 10], ['Sabun Cuci Piring 800 ml', 2]]],
+
+            // Pesanan baru
+            ['pelanggan' => 4, 'hari' => 5, 'status' => 'selesai',
+             'items' => [['Pasta Gigi', 3], ['Sikat Gigi', 3], ['Shampo 170 ml', 2]]],
+            ['pelanggan' => 5, 'hari' => 3, 'status' => 'dibayar',
+             'items' => [['Obat flu & batuk (strip isi 4 tablet)', 4], ['Minyak kayu putih 60 ml', 2], ['Masker medis 3 ply (pack isi 10 pcs)', 2]]],
+            ['pelanggan' => 6, 'hari' => 3, 'status' => 'selesai',
+             'items' => [['Handuk', 2], ['Sabun Mandi Batang', 6]]],
+            ['pelanggan' => 7, 'hari' => 2, 'status' => 'pending',
+             'items' => [['Obat masuk angin (pack isi 5 sachet)', 5], ['Koyo (pack isi 10 lembar)', 3]]],
+            ['pelanggan' => 8, 'hari' => 1, 'status' => 'dibayar',
+             'items' => [['Alkohol 70% 100 ml', 3], ['Perban gulung 5 cm', 4], ['Kapas gulung 25 gr', 2], ['Povidone iodine / obat merah 30 ml', 2]]],
+            ['pelanggan' => 9, 'hari' => 0, 'status' => 'selesai',
+             'items' => [['Beras Premium 5 kg', 1], ['Kopi Instan 10 Sachet', 2], ['Pensil 2B', 10]]],
+            ['pelanggan' => 2, 'hari' => 5, 'status' => 'batal',
+             'items' => [['Sabun Cuci Muka', 3]]],
         ];
 
         foreach ($data as $row) {

@@ -14,6 +14,8 @@ class KategoriSeeder extends Seeder
             ['nama' => 'Minuman',         'deskripsi' => 'Minuman kemasan dan seduh'],
             ['nama' => 'Kebutuhan Dapur', 'deskripsi' => 'Bahan dan perlengkapan dapur'],
             ['nama' => 'Alat Tulis',      'deskripsi' => 'Perlengkapan sekolah dan kantor'],
+	    ['nama' => 'Peralatan Mandi', 'deskripsi' => 'Perlengkapan Mandi'],
+	    ['nama' => 'Obat & P3K',      'deskripsi' => 'Obat-obatan dan kebutuhan medis'],
         ];
 
         foreach ($data as $row) {
