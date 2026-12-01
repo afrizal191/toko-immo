@@ -143,8 +143,8 @@ Akun yang mendaftar sendiri lewat halaman register otomatis berperan **kasir**. 
 
 | Nama              | NIM      | Kelas | Kontribusi                                                                                                                                                                                                                           |
 | ----------------- | -------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Afrizal Setiawan  | 10124191 | IF-5  | Setup proyek dan GitHub, rancangan database dan relasi, serta pembuatan fitur utama aplikasi (autentikasi, CRUD Kategori, Produk, Pelanggan, dan Pesanan, hak akses, struk, laporan, dan kelola pengguna)                            |
-| Gabriyan Talawata | 10124170 | IF-5  | Fitur filter status dan rentang tanggal di halaman Pesanan, pengurutan tabel Produk berdasarkan harga dan stok, pengujian seluruh fitur dan perbaikan bug, penambahan data contoh lewat seeder, README, serta dokumentasi dan report |
+| Afrizal Setiawan  | 10124191 | IF-5  | Setup proyek dan GitHub, rancangan database dan relasi, serta pembuatan fitur utama aplikasi (autentikasi, CRUD Kategori, Produk, Pelanggan, dan Pesanan, hak akses, struk, laporan,  README, dan kelola pengguna)                            |
+| Gabriyan Talawata | 10124170 | IF-5  | Fitur filter status dan rentang tanggal di halaman Pesanan, pengurutan tabel Produk berdasarkan harga dan stok, pengujian seluruh fitur dan perbaikan bug, penambahan data contoh lewat seeder, serta dokumentasi dan report |
 
 ## Catatan
 
